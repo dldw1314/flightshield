@@ -17,3 +17,13 @@ class Scheduled(unittest.TestCase):
         p['checked']=1798675210
         self.assertFalse(eligible(p,1798675250))
         self.assertTrue(eligible(p,p['expiry']))
+
+class Receipt(unittest.TestCase):
+    def test_no_transfers(self):
+        from settlement import verify_transfers
+        p=dict(recipient='a',paid='0',returned='0')
+        verify_transfers(p,{})
+        verify_transfers(p,{'messages':None})
+        p['paid']='1'
+        self.assertRaises(RuntimeError,verify_transfers,p,{})
+        verify_transfers(p,{'messages':[dict(recipient='A',value=1)]})

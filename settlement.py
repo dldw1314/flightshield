@@ -20,6 +20,10 @@ def eligible(p,now):
     due=int(datetime.fromisoformat(p['flight']['CHSTOL']).replace(tzinfo=timezone.utc).timestamp())-7200
     return now>=p['expiry'] or now>=max(due+5,p.get('checked',0)+900)
 
+def verify_transfers(p,r):
+    expected=sorted((p[k],int(p[v])) for k,v in [('recipient','paid'),('sponsor','returned')] if int(p[v]))
+    if sorted((m['recipient'].lower(),int(m['value'])) for m in (r.get('messages') or []))!=expected:raise RuntimeError('Transfer mismatch')
+
 def main(send):
     from genlayer_py import create_account,create_client
     from genlayer_py.chains import studionet
@@ -59,8 +63,7 @@ def main(send):
                     raise RuntimeError('Execution failed')
                 p=read('policy',key)
                 if p['state']!='LOCKED':
-                    expected=sorted((p[k],int(p[v])) for k,v in [('recipient','paid'),('sponsor','returned')] if int(p[v]))
-                    if sorted((m['recipient'].lower(),int(m['value'])) for m in r['messages'])!=expected:raise RuntimeError('Transfer mismatch')
+                    verify_transfers(p,r)
                 print(key,p['state'],p.get('paid'),p.get('returned'))
                 if os.getenv('GITHUB_STEP_SUMMARY'):
                     with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
