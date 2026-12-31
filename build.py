@@ -44,7 +44,7 @@ def render():
         if not path.exists():continue
         d=json.loads(path.read_text())
         if not d.get('passed'):continue
-        assert d['address']==address
+        assert d['address']==json.loads(Path('network.json').read_text())['address']
         p=d['final']['policy']
         f=p['flight']
         a,b=f['CHSTOL'],p['last'][1]
@@ -56,3 +56,4 @@ def render():
         page=page.replace(k,json.dumps(v).replace('<',chr(92)+'u003c'))
     Path('index.html').write_text(page,encoding='utf8')
 if __name__=='__main__':build()
+
