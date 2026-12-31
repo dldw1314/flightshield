@@ -4,7 +4,13 @@
 
 ## Try the public site
 
-Demo is the default. Inspect any deposit and settlement in Explorer without a wallet. To try a transfer use two different test addresses you control. Fund from the first address, enter the second as recipient, and confirm 0.01 test GEN plus fees. Keep test GEN for settlement. In My policies select Check & settle after the deposit finalizes and the 30-second hold elapses. Confirm the second transaction and check Claims. Network finality may take several minutes. Public Pages has no automatic keeper. Never enter a private key.
+Demo is the default. Inspect any deposit and settlement in Explorer without a wallet. To try a transfer use two different test addresses you control. Fund from the first address, enter the second as recipient, and confirm 0.01 test GEN plus fees. New policies are automatically discovered from the two public contract queues. The browser can close after submission. Save the policy key. Check My policies and Claims for progress. Manual settlement remains available after finalization and the hold time.
+
+## Scheduled settlement
+
+[Actions runs](https://github.com/dldw1314/flightshield/actions/workflows/settle.yml) · [New Demo](https://explorer-studio.genlayer.com/address/0xec5Adc007d2068dD77f1C2458d6ad43c1e955091) · [New Live](https://explorer-studio.genlayer.com/address/0x70129996192AEEfA17E7ec967569E4c6A9A34422)
+
+FlightShieldDemoQueue.py and FlightShieldQueue.py index keys at funding. settlement.py scans pages of locked policies every five minutes on a best-effort GitHub Actions schedule. Each run uses a new test account funded by the StudioNet faucet only when work is due. No user key, site token or signing secret is needed. Runs may be delayed or skipped. Up to three per contract are attempted per run. Demo opens after 30 seconds. Live waits for scheduled arrival, rechecks unavailable results after 15 minutes and refunds on expiry. The contract fixes recipients and checks state again. Use Check & settle if delayed. Old contracts and replay records remain manual. The legacy links below identify historical evidence.
 
 FlightShieldDemo.py uses fixed scenarios with separate escrow. FS101 through FS106 cover on-time arrival, 45, 90, 150 and 300 minutes of delay and cancellation. The six [verified runs](demo-results.json) used the Python SDK and a local worker. FS101 had a sponsor balance change beyond the refund. Its original worker flagged a mismatch. The audit records the extra delta separately and checks the actual transfer messages. Demo does not read airport data.
 
@@ -32,12 +38,12 @@ The Python StudioNet scripts use genlayer-py 0.19.0. network.json contains the d
 
 ## Full frontend
 
-Use Python with genlayer-py 0.19.0. Run python -B server.py --keeper from this folder and visit http://127.0.0.1:8764/. Without --keeper the site offers manual settlement only. No private key is stored. The bundled web client uses genlayer-js 2.0.0. The source is app.mjs and wallet.mjs. Rebuild with esbuild app.mjs --bundle --minify --target=es2022 --platform=browser --outfile=app.js and python -B build.py.
+Use Python with genlayer-py 0.19.0. Run python -B server.py from this folder and visit http://127.0.0.1:8764/. The public workflow also discovers new policies created through the same contracts locally. No private key is stored. The bundled web client uses genlayer-js 2.0.0. The source is app.mjs and wallet.mjs. Rebuild with esbuild app.mjs --bundle --minify --target=es2022 --platform=browser --outfile=app.js and python -B build.py.
 
 1. Browse Flights. Only NOT FINAL flights without a changed estimate are offered. The feed is periodically refreshed and stale data disables sponsorship. Local display times refer to TLV.
-2. Connect a browser wallet. Sponsor for a different recipient and confirm the 0.01 test GEN deposit plus network fee on StudioNet. Keep the tab open until finalized and the local watcher is registered. No passenger credentials are needed.
+2. Connect a browser wallet. Sponsor for a different recipient and confirm the 0.01 test GEN deposit plus network fee on StudioNet. Save the key after funding. No passenger credentials are needed.
 3. My policies lists browser-saved keys. Import a key to see a policy from a different browser. The contract has no global policy index. Disconnect only clears the app session.
-4. With local automatic settlement enabled, keep the machine awake. A separate Python process watches each registered key after scheduled arrival and sends a testnet transaction on final evidence or expiration. No hosted scheduler is provided. If interrupted, use manual settlement or restart python -B keeper.py KEY --send for a registered non-demo job. Check the existing receipt first. Claims shows closed records.
+4. Scheduled settlement runs independently of the browser. Claims shows closed records.
 5. Examples separates historical testnet replays from the offline US simulator. auto-replay.json is a post-arrival run of the keeper. live.json records a separate advance-funded flight. Use python -B verify_live.py auto-replay for independent receipt and balance checks after completion. The audit scripts expect unchanged ephemeral account balances. Original audit.py also assumes no other deposits are active.
 
 Local tests: python -B -m unittest. Browser checks use Python Playwright and Chrome. wallet_test.py uses simulated wallet providers and rejects the final signature. Actual testnet funding uses Python SDK scripts. These fixtures use rolling flight data and specific historical dates.

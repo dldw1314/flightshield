@@ -1,3 +1,6 @@
+import {address as demoQueue} from './FlightShieldDemoQueue.json'
+import {address as liveQueue} from './FlightShieldQueue.json'
+const scheduled=k=>/^(demo2q|live2q)/.test(k.slice(43))
 import {createClient,isSuccessful} from 'genlayer-js'
 import {studionet} from 'genlayer-js/chains'
 import {switchToStudio,assertStudioSigner} from './wallet.mjs'
@@ -136,12 +139,12 @@ $('search').oninput=$('scope').onchange=()=>{limit=9;list()}
 $('refresh').onclick=refresh;$('more').onclick=()=>{limit+=9;list()}
 function offer(r){
  if(!can(r))return message('This flight is no longer available.')
- show('Sponsor coverage','<h3>'+route(r)+'</h3><p>Scheduled arrival '+when(r)+' TLV local time.</p><p>You lock 0.01 test GEN for a different wallet. The recipient gets 0–100% based on arrival delay. The remainder returns to you. Public record · network fee applies.</p><label>Recipient wallet<input id="recipient" placeholder="0x…" autocomplete="off"></label><p id="warning"></p>'+(auto?'<label><input id="auto" type="checkbox" checked> Request local automatic settlement</label>':'<p>Manual settlement. Keep the policy key and settle within 12 hours of scheduled arrival.</p>')+'<button class="primary" id="confirm">Review in wallet</button>')
+ show('Sponsor coverage','<h3>'+route(r)+'</h3><p>Scheduled arrival '+when(r)+' TLV local time.</p><p>You lock 0.01 test GEN for a different wallet. The recipient gets 0–100% based on arrival delay. The remainder returns to you. Public record · network fee applies.</p><label>Recipient wallet<input id="recipient" placeholder="0x…" autocomplete="off"></label><p id="warning"></p>'+(auto?'<label><input id="auto" type="checkbox" checked> Request local automatic settlement</label>':'<p>Automatic checks start after scheduled arrival. Use manual settlement if delayed. After 12 hours, settlement refunds the sponsor.</p>')+'<button class="primary" id="confirm">Review in wallet</button>')
  $('confirm').onclick=()=>{
  const a=$('recipient').value.trim().toLowerCase()
- if(!valid(a)||a===account||/^0x0+$/.test(a)||a===demoAddress.toLowerCase()||a===address.toLowerCase())return $('warning').textContent='Enter a different valid recipient address.'
+ if(!valid(a)||a===account||/^0x0+$/.test(a)||[demoQueue,liveQueue,demoAddress].some(x=>a===x.toLowerCase())||a===address.toLowerCase())return $('warning').textContent='Enter a different valid recipient address.'
  if(!can(r))return $('warning').textContent='Refresh and choose another flight.'
- const nonce=crypto.randomUUID().replaceAll('-','').slice(0,20)
+ const nonce='live2q'+crypto.randomUUID().replaceAll('-','').slice(0,16)
  send('cover',[nonce,a,r.CHOPER,r.CHFLTN,r.CHSTOL,r.CHLOC1,'LIVE'],account+'-'+nonce,$('auto')?.checked)
  }
 }
@@ -171,7 +174,7 @@ async function track(key,h){
  }
  const p=await getPolicy(key)
  delete entry.pending;entry[entry.method]=h;save()
- message(p.state==='LOCKED'&&entry.method==='settle'?'No final airport result yet. Check again later.':p.state==='LOCKED'&&!entry.auto?'Deposit finalized. Open My policies and select Check & settle when available.':'Finalized · '+p.state,h)
+ message(p.state==='LOCKED'&&entry.method==='settle'?'No final airport result yet. Check again later.':p.state==='LOCKED'&&!entry.auto?'Deposit finalized. Automatic settlement is scheduled. You can close this tab.':'Finalized · '+p.state,h)
  if(entry.auto&&!entry.registered&&p.state==='LOCKED')try{await requestAuto(key)}catch(e){message(e.message,h)}
  draw()
  }catch{message('Receipt or policy not available yet. Refresh policies to retry.',h)}
@@ -225,7 +228,7 @@ async function loadPolicies(){
  if(page==='Claims'&&locked)return
  const demo=key===liveKey,btn=now()>=p.expiry?'Request refund':'Check & settle'
  const verdict=locked?'0.01 test GEN locked':'Recipient '+Number(p.paid)/1e18+' · Sponsor '+Number(p.returned)/1e18+' test GEN'
- card.innerHTML='<div class="row"><b>'+(sim?'FS'+safe(f.CHFLTN)+' · Simulated':route(f))+'</b><span class="tag">'+safe(p.state)+'</span></div><small>'+safe(p.mode)+(demo?' · PUBLIC TEST CASE':'')+' · '+(sim?'Demo contract':when(f)+' TLV')+'</small><h3>'+verdict+'</h3><p>Recipient '+safe(p.recipient)+'</p><small>'+key+'</small><p>'+safe(p.last?.[0]||p.initial[0])+(p.minutes!=null?' · '+p.minutes+' min delay':'')+' · '+(locked?sim?'Settlement opens '+new Date(due*1000).toISOString().slice(11,19)+' UTC':'Refund available from '+new Date(p.expiry*1000).toISOString().slice(0,16)+' UTC':j.verified?'Balance changes verified':'Contract amounts · Check transfers in Explorer')+'</p><p>'+safe(j.state?'Local keeper · '+j.state.replace(' ? ',' · '):locked?'Manual settlement required':'')+'</p><div class="links">'+txLink(e.cover||j.cover||(demo?'0x4139e734294d3f9d6f1a3205e197ee607ffb7bf59e4da39761e943bf472fe242':''),'Deposit')+txLink(e.settle||j.settle,'Settlement')+txLink(e.pending,'Pending')+txLink(e.failed,'Failed')+'</div>'
+ card.innerHTML='<div class="row"><b>'+(sim?'FS'+safe(f.CHFLTN)+' · Simulated':route(f))+'</b><span class="tag">'+safe(p.state)+'</span></div><small>'+safe(p.mode)+(demo?' · PUBLIC TEST CASE':'')+' · '+(sim?'Demo contract':when(f)+' TLV')+'</small><h3>'+verdict+'</h3><p>Recipient '+safe(p.recipient)+'</p><small>'+key+'</small><p>'+safe(p.last?.[0]||p.initial[0])+(p.minutes!=null?' · '+p.minutes+' min delay':'')+' · '+(locked?sim?'Settlement opens '+new Date(due*1000).toISOString().slice(11,19)+' UTC':'Refund available from '+new Date(p.expiry*1000).toISOString().slice(0,16)+' UTC':j.verified?'Balance changes verified':'Contract amounts · Check transfers in Explorer')+'</p><p>'+safe(j.state?'Local keeper · '+j.state.replace(' ? ',' · '):locked?(scheduled(key)?'Automatic checks scheduled · manual fallback available':'Legacy policy · manual settlement required'):'')+'</p><div class="links">'+txLink(e.cover||j.cover||(demo?'0x4139e734294d3f9d6f1a3205e197ee607ffb7bf59e4da39761e943bf472fe242':''),'Deposit')+txLink(e.settle||j.settle,'Settlement')+txLink(e.pending,'Pending')+txLink(e.failed,'Failed')+'</div>'
  const progress=document.createElement('div')
  progress.className='steps'
  const stage=e.pending?1:locked?1:2
@@ -235,7 +238,7 @@ async function loadPolicies(){
  const add=(name,fn)=>{const b=document.createElement('button');b.textContent=name;b.onclick=fn;card.querySelector('.links').append(b);return b}
  add('Copy key',async()=>{await navigator.clipboard.writeText(key);message('Policy key copied.')})
  if(locked&&!e.pending){
- if(auto&&(!j.state||j.state.startsWith('stopped'))&&!demo&&account===p.sponsor&&['LIVE','DEMO'].includes(p.mode))add('Enable auto settlement',async()=>{try{await requestAuto(key);loadPolicies()}catch(e){message(e.message)}})
+ if(!scheduled(key)&&auto&&(!j.state||j.state.startsWith('stopped'))&&!demo&&account===p.sponsor&&['LIVE','DEMO'].includes(p.mode))add('Enable auto settlement',async()=>{try{await requestAuto(key);loadPolicies()}catch(e){message(e.message)}})
  const action=add(btn,()=>{const start=()=>send('settle',[key],key);account?start():choose(start)})
  action.className='primary'
  if(j.state==='submitting'||busy)action.disabled=true
@@ -254,16 +257,16 @@ $('lookup').onsubmit=async e=>{
  try{await getPolicy(k);entries[k]={...entries[k],imported:true};save();$('key').value='';navigate('My policies')}catch{message('Could not find that policy on StudioNet.')}
 }
 $('reload').onclick=loadPolicies
-function destination(key){return key.slice(43).startsWith('demo')?demoAddress:address}
+function destination(key){return scheduled(key)?(key.slice(43).startsWith('demo')?demoQueue:liveQueue):key.slice(43).startsWith('demo')?demoAddress:address}
 const scenarios=[['On time',0],['45 min late',0],['90 min late',20],['150 min late',50],['300 min late',100],['Canceled',100]]
-$('demoContract').href='https://explorer-studio.genlayer.com/address/'+demoAddress
+$('demoContract').href='https://explorer-studio.genlayer.com/address/'+demoQueue
 function startDemo(id,title,pct){
  const amount=(pct/10000).toFixed(3)
- show('Demo · FS'+id,'<h3>'+title+' · '+pct+'% payout</h3><p>Fixed simulation. Your wallet locks 0.01 test GEN. The recipient gets '+amount+' test GEN and you get '+((100-pct)/10000).toFixed(3)+' back. Network fees apply.</p><label>Recipient · another test wallet<input id="recipient" placeholder="0x…" autocomplete="off"></label><p id="warning"></p>'+(auto?'<label><input type="checkbox" id="auto" checked> Enable local automatic settlement</label>':'<p>Manual settlement · After funding, open My policies and select Check & settle. A second wallet confirmation is required.</p>')+'<p>Public addresses and simulated outcome. No actual flight or insurance.</p><button class="primary" id="confirm">Review in wallet</button>')
+ show('Demo · FS'+id,'<h3>'+title+' · '+pct+'% payout</h3><p>Fixed simulation. Your wallet locks 0.01 test GEN. The recipient gets '+amount+' test GEN and you get '+((100-pct)/10000).toFixed(3)+' back. Network fees apply.</p><label>Recipient · another test wallet<input id="recipient" placeholder="0x…" autocomplete="off"></label><p id="warning"></p>'+(auto?'<label><input type="checkbox" id="auto" checked> Enable local automatic settlement</label>':'<p>GitHub Actions checks new policies about every 5 minutes. Runs can be delayed. Manual settlement remains available.</p>')+'<p>Public addresses and simulated outcome. No actual flight or insurance.</p><button class="primary" id="confirm">Review in wallet</button>')
  $('confirm').onclick=()=>{
  const a=$('recipient').value.trim().toLowerCase()
- if(!valid(a)||[account,address.toLowerCase(),demoAddress.toLowerCase()].includes(a)||/^0x0+$/.test(a))return $('warning').textContent='Use a different valid wallet address.'
- const nonce='demo'+crypto.randomUUID().replaceAll('-','').slice(0,16)
+ if(!valid(a)||[account,address.toLowerCase(),demoAddress.toLowerCase(),liveQueue.toLowerCase(),demoQueue.toLowerCase()].includes(a)||/^0x0+$/.test(a))return $('warning').textContent='Use a different valid wallet address.'
+ const nonce='demo2q'+crypto.randomUUID().replaceAll('-','').slice(0,16)
  send('cover',[nonce,a,id],account+'-'+nonce,$('auto')?.checked)
  }
 }
@@ -275,7 +278,6 @@ scenarios.forEach(([title,pct],i)=>{
  $('scenarios').append(card)
 })
 $('keeperHint').textContent='No wallet needed to inspect Deposit and Settlement links. Test tokens only.'
-if(location.hostname==='127.0.0.1')fetch('/health').then(r=>r.json()).then(d=>{auto=d.address===address&&d.keeper&&d.demo;if(auto)$('stepsEnd').textContent='Enable the local keeper or settle manually.';if(auto)$('keeperHint').textContent='Local keeper online · Keep this computer running through settlement.'}).catch(()=>{})
 draw();refresh()
 for(const [key,e] of Object.entries(entries))if(e.pending)track(key,e.pending)
 setInterval(()=>{if(!document.hidden){if(page==='Live flights')list();else if(!$('book').hidden)loadPolicies()}},60000)

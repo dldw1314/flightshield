@@ -37,7 +37,7 @@ def build():
 
 def render():
     cases=json.loads(Path('cases.json').read_text())
-    address=json.loads(Path('network.json').read_text())['address']
+    address=json.loads(Path('FlightShieldQueue.json').read_text())['address']
     proofs=[]
     for name in ('auto-replay','split','zero'):
         path=Path(name+'.json')

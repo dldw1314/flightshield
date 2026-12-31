@@ -16,7 +16,7 @@
 <div id="status" role="status"></div>
 <div id="demos">
 <section><h2>Choose a demo flight</h2><a id="demoContract" target="_blank" rel="noopener">Demo contract ↗</a></section>
-<div class="guide"><div><b>01　Choose a flight</b>Six simulated outcomes. Connect a StudioNet wallet to try one.</div><div><b>02　Fund coverage</b>Enter a second wallet you control. Lock 0.01 test GEN plus network fees.</div><div><b>03　Settle manually</b><span id="stepsEnd">In My policies, click Check &amp; settle after 30s and network confirmation.</span></div></div>
+<div class="guide"><div><b>01　Choose a flight</b>Six simulated outcomes. Connect a StudioNet wallet to try one.</div><div><b>02　Fund coverage</b>Enter a second wallet you control. Lock 0.01 test GEN plus network fees.</div><div><b>03　Automatic settlement</b><span id="stepsEnd">GitHub Actions checks every 5 minutes. Runs may be delayed. Track progress in My policies.</span></div></div>
 <div id="scenarios"></div>
 <p class="fine" id="keeperHint"></p></div>
 <div id="market" hidden>
@@ -36,8 +36,8 @@
 </article></div>
 </div><section><h2>Payout tiers</h2><small>PER 0.01 TEST GEN</small></section>
 <div class="rule"><div>Under 60 min<b>0 GEN</b></div><div>60–119 min<b>0.002 GEN</b></div><div>120–239 min<b>0.005 GEN</b></div><div>240+ min or canceled<b>0.01 GEN</b></div></div>
-<p>StudioNet only · No real insurance. No platform fee. Test network fees apply. Policy details and wallet addresses are public. Settlement requires a transaction. For live policies, if no result is confirmed by 12 hours after scheduled arrival, settlement refunds the sponsor.</p>
-<p><a href="https://github.com/dldw1314/flightshield" target="_blank" rel="noopener">Source code &amp; test evidence ↗</a></p></main>
+<p>StudioNet only · No real insurance. No platform fee. Test network fees apply. Policy details and wallet addresses are public. New policies use a scheduled keeper. If delayed, select Check &amp; settle in My policies. For live policies, if no result is confirmed by 12 hours after scheduled arrival, settlement refunds the sponsor.</p>
+<p><a href="https://github.com/dldw1314/flightshield" target="_blank" rel="noopener">Source code &amp; test evidence ↗</a> · <a href="https://github.com/dldw1314/flightshield/actions/workflows/settle.yml" target="_blank" rel="noopener">Settlement runs ↗</a></p></main>
 <dialog id="box"><div class="row"><h2 id="caption"></h2><button id="closeBox" aria-label="Close">×</button></div><div id="body"></div></dialog><script defer src="app.js"></script><script>
 const cases=DATA_HERE, proofs=PROOF_HERE;
 const el=id=>document.getElementById(id),put=(id,value)=>el(id).textContent=value;
