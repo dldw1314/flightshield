@@ -21,7 +21,7 @@
 <p id="coming" hidden>Portland (PDX) arrivals are coming later. Live coverage is unavailable while data verification is being tested.</p>
 </section>
 <section hidden id="mine"><div class="row"><h2>My Policies</h2><button id="refresh">Refresh</button></div>
-<p>Recent policies for your wallet · Saved in this browser. Scheduled checks may be delayed. You can also request settlement when due.</p><form id="recover"><label>Find a purchase by UTC date <input type="date" id="date" required></label> <button>Look up flights</button> <span id="lookupStatus"></span></form><div id="entries"></div></section>
+<p>Settlement is automatic and may take several minutes. You can safely close this page. Use the date lookup to restore missing policies.</p><form id="recover"><label>Find a purchase by UTC date <input type="date" id="date" required></label> <button>Look up flights</button> <span id="lookupStatus"></span></form><div id="entries"></div></section>
 <section hidden id="rules"><h2>How it works</h2>
 <article><h3>1. Pick a simulated flight</h3>Use one StudioNet wallet. Each flight can be purchased once per UTC day, up to three purchases per wallet daily. No real ticket is required.
 <h3>2. Pay 0.001 test GEN</h3>Network fees are extra. Your address and purchase are public. The pool reserves 0.01 test GEN. Your premium stays in the pool even if the flight is on time.
@@ -29,5 +29,5 @@
 <h2>Payouts by arrival delay</h2><article id="rates"></article></section>
 <footer><span id="pool">Checking pool…</span><a id="contract" target="_blank" rel="noopener">View contract ↗</a><span>Test tokens only · No real insurance</span></footer>
 </main><dialog id="box"><div class="row"><h2 id="caption"></h2><button id="closeBox" aria-label="Close">×</button></div><div id="body"></div></dialog>
-<script src="pool.js"></script></html>
+<script src="pool.js?policy=2"></script></html>
 

@@ -109,10 +109,11 @@ function cards(){
  const records=account?saved():{}
  $('cards').innerHTML=routes.map(([code,name],i)=>{
  const f=101+i,k=account+'-'+day()+'-'+f
- return '<article><div class="row"><small>FS'+f+'</small><small>SIMULATED</small></div><div class="row route"><b>'+code+'<span>'+name+'</span></b><i><em>✈</em></i><b>PDX<span>Portland</span></b></div><div class="row price">Premium <b>0.001 test GEN</b></div><button class="full primary" '+(busy||records[k]||!available?'disabled':'')+'>'+(records[k]?'See My Policies':available?'Buy protection':'Sales paused')+'</button></article>'
+ return '<article><div class="row"><small>FS'+f+'</small><small>SIMULATED</small></div><div class="row route"><b>'+code+'<span>'+name+'</span></b><i><em>✈</em></i><b>PDX<span>Portland</span></b></div><div class="row price">Premium <b>0.001 test GEN</b></div><button class="full primary" '+(!records[k]&&(busy||!available)?'disabled':'')+'>'+(records[k]?'See My Policies':available?'Buy protection':'Sales paused')+'</button></article>'
  }).join('')
- $('cards').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>account?confirmBuy(i):choose(()=>confirmBuy(i)))
+ $('cards').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>records[account+'-'+day()+'-'+(101+i)]?openPolicies():account?confirmBuy(i):choose(()=>confirmBuy(i)))
 }
+function openPolicies(){tab=1;draw();window.scrollTo(0,0)}
 function confirmBuy(i){
  const owner=account,f=String(101+i),d=String(day())
  show('Protect FS'+f+' · '+routes[i][0]+' → PDX','<p>Simulated flight · One random draw per purchase.</p><p>Pay <b>0.001 test GEN</b> plus network fees. Receive 0–0.01 test GEN at '+owner.slice(0,6)+'…'+owner.slice(-4)+'. No payout below 15 minutes. Your policy is public.</p><button class="primary full" id="confirm">Confirm in wallet</button>')
@@ -153,7 +154,7 @@ async function track(k,row){
  if(ok)all[k][row.method]=h
  else if(row.method==='buy')delete all[k]
  localStorage.setItem(storage,JSON.stringify(all))
- if(storage===prefix()){note(ok?'Finalized.':'Execution failed.',h);draw();balance()}
+ if(storage===prefix()){$('lookupStatus').textContent='';note(ok?(row.method==='buy'?'Purchase confirmed. Check the policy below for the flight result.':'Settlement confirmed.'):'Execution failed.',h);draw();balance()}
  }catch{if(storage===prefix())note('Confirmation delayed. Refresh My Policies to retry.',h)}
  finally{tracking.delete(h)}
 }
@@ -172,10 +173,12 @@ async function policies(v){
  try{
  const p=await read('policy',[k])
  if(p.key!==k||p.recipient!==account)throw Error()
+ if(v!==version)return
+ if(k.split('-')[1]===String(Math.floor($('date').valueAsNumber/86400000))&&$('lookupStatus').textContent.startsWith('Saved locally'))$('lookupStatus').textContent=''
  const wait=Math.ceil(p.due-Date.now()/1000),open=p.state==='LOCKED'
- const state=open?(wait>0?'Active · draw in '+wait+'s':'Verifying · awaiting settlement'):p.state==='REFUNDED'?'Refunded':(p.minutes===-1?'Canceled':p.minutes+' min delay')+' · '+(Number(p.paid)?'Paid':'Completed')
+ const state=open?(wait>0?'Active · draw in '+wait+'s':'Awaiting automatic settlement'):p.state==='REFUNDED'?'Refunded':(p.minutes===-1?'Canceled':p.minutes===0?'On time':p.minutes+' min delay')+' · '+(Number(p.paid)?'Paid':'No payout')
  el.innerHTML='<div class="row"><b>FS'+p.flight+' · '+routes[Number(p.flight)-101][0]+' → PDX</b><b>'+state+'</b></div>'+new Date(p.opened*1000).toLocaleString()+' · Premium 0.001 test GEN'+(open?'':' · Payout recorded · '+gen(p.paid)+' test GEN')+tx(row.settle||row.buy)+' · <a target="_blank" rel="noopener" href="https://api.drand.sh/public/'+p.round+'">Draw #'+p.round+'</a>'
- if(open&&wait<=0){const b=document.createElement('button');b.textContent='Request settlement';b.onclick=()=>send('settle',[k],k);el.append(' ',b)}
+ if(open&&wait<=0){const b=document.createElement('button');b.textContent='Settle now · network fee applies';b.onclick=()=>send('settle',[k],k);el.append(' ',b)}
  }catch{el.textContent='Policy temporarily unavailable. Refresh to retry.'}
  }
 }
@@ -209,6 +212,9 @@ $('recover').onsubmit=async e=>{
  if(p?.key===keys[i]&&p.recipient===who){all[p.key]??={};count++}
  })
  localStorage.setItem(prefix(),JSON.stringify(all))
- $('lookupStatus').textContent=count+' found'+(found.some(r=>r.status==='rejected')?' · Some checks failed. Retry.':'')
+ if(dayId!==Math.floor($('date').valueAsNumber/86400000))return
+ $('lookupStatus').textContent=found.some(r=>r.status==='rejected')?'Lookup incomplete. Retry.':count?count+' found':keys.some(k=>all[k])?'Saved locally · checking network…':'No purchases found for this UTC date.'
  draw()
 }
+
+$('date').onchange=()=>{$('lookupStatus').textContent=''}
