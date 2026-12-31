@@ -1,0 +1,178 @@
+{
+  "fetched": "2026-12-30T14:08:52.535629+00:00",
+  "modified": "2026-12-30T14:00:41.491278",
+  "counts": {
+    "LANDED": 270,
+    "CANCELED": 3,
+    "LANDING": 6,
+    "FINAL": 56,
+    "NOT FINAL": 652,
+    "DELAYED": 2
+  },
+  "request": {
+    "url": "https://data.gov.il/api/3/action/datastore_search?resource_id=e83f763b-b7d7-479e-b172-ae981ddc6de5&filters=%7B%22CHAORD%22%3A%22A%22%7D&limit=3000",
+    "date": "Wed, 30 Dec 2026 14:08:51 GMT",
+    "cors": "*"
+  },
+  "checks": [
+    {
+      "key": [
+        "IZ",
+        "596",
+        "2026-12-30T03:00:00",
+        "HAN"
+      ],
+      "rows": [
+        {
+          "_id": 354,
+          "CHOPER": "IZ",
+          "CHFLTN": "596",
+          "CHOPERD": "ARKIA  ISRAELI  AIRLINES",
+          "CHSTOL": "2026-12-30T03:00:00",
+          "CHPTOL": "2026-12-30T08:02:00",
+          "CHAORD": "A",
+          "CHLOC1": "HAN",
+          "CHLOC1D": "NOI BAI HANOI INT",
+          "CHLOC1TH": "\u05d4\u05d0\u05e0\u05d5\u05d9",
+          "CHLOC1T": "HANOI",
+          "CHLOC1CH": "\u05d5\u05d9\u05d0\u05d8\u05e0\u05d0\u05dd",
+          "CHLOCCT": "VIETNAM",
+          "CHTERM": 3,
+          "CHCINT": "",
+          "CHCKZN": "",
+          "CHRMINE": "LANDED",
+          "CHRMINH": "\u05e0\u05d7\u05ea\u05d4"
+        }
+      ],
+      "request": {
+        "url": "https://data.gov.il/api/3/action/datastore_search?resource_id=e83f763b-b7d7-479e-b172-ae981ddc6de5&filters=%7B%22CHAORD%22%3A%22A%22%2C%22CHOPER%22%3A%22IZ%22%2C%22CHFLTN%22%3A%22596%22%2C%22CHSTOL%22%3A%222026-12-30T03%3A00%3A00%22%2C%22CHLOC1%22%3A%22HAN%22%7D&limit=4",
+        "date": "Wed, 30 Dec 2026 14:08:53 GMT",
+        "cors": "*"
+      },
+      "result": 302
+    },
+    {
+      "key": [
+        "WZ",
+        "015",
+        "2026-12-29T22:35:00",
+        "ZIA"
+      ],
+      "rows": [
+        {
+          "_id": 189,
+          "CHOPER": "WZ",
+          "CHFLTN": "015",
+          "CHOPERD": "RED WINGS AIRLINES",
+          "CHSTOL": "2026-12-29T22:35:00",
+          "CHPTOL": "2026-12-30T00:13:00",
+          "CHAORD": "A",
+          "CHLOC1": "ZIA",
+          "CHLOC1D": "MOSCOW-ZHUKOVSKY INTL AIRPOTR",
+          "CHLOC1TH": "\u05de\u05d5\u05e1\u05e7\u05d1\u05d4",
+          "CHLOC1T": "MOSCOW",
+          "CHLOC1CH": "\u05e8\u05d5\u05e1\u05d9\u05d4",
+          "CHLOCCT": "RUSSIAN FEDERATION",
+          "CHTERM": 3,
+          "CHCINT": "",
+          "CHCKZN": "",
+          "CHRMINE": "LANDED",
+          "CHRMINH": "\u05e0\u05d7\u05ea\u05d4"
+        }
+      ],
+      "request": {
+        "url": "https://data.gov.il/api/3/action/datastore_search?resource_id=e83f763b-b7d7-479e-b172-ae981ddc6de5&filters=%7B%22CHAORD%22%3A%22A%22%2C%22CHOPER%22%3A%22WZ%22%2C%22CHFLTN%22%3A%22015%22%2C%22CHSTOL%22%3A%222026-12-29T22%3A35%3A00%22%2C%22CHLOC1%22%3A%22ZIA%22%7D&limit=4",
+        "date": "Wed, 30 Dec 2026 14:08:54 GMT",
+        "cors": "*"
+      },
+      "result": 98
+    },
+    {
+      "key": [
+        "H4",
+        "235",
+        "2026-12-30T13:00:00",
+        "OTP"
+      ],
+      "rows": [
+        {
+          "_id": 456,
+          "CHOPER": "H4",
+          "CHFLTN": "235",
+          "CHOPERD": "HISKY EUROPE SRL",
+          "CHSTOL": "2026-12-30T13:00:00",
+          "CHPTOL": "2026-12-30T13:00:00",
+          "CHAORD": "A",
+          "CHLOC1": "OTP",
+          "CHLOC1D": "BUCHAREST - OTOPENI",
+          "CHLOC1TH": "\u05d1\u05d5\u05e7\u05e8\u05e9\u05d8",
+          "CHLOC1T": "BUCHAREST",
+          "CHLOC1CH": "\u05e8\u05d5\u05de\u05e0\u05d9\u05d4",
+          "CHLOCCT": "ROMANIA",
+          "CHTERM": 3,
+          "CHCINT": "",
+          "CHCKZN": "",
+          "CHRMINE": "CANCELED",
+          "CHRMINH": "\u05de\u05d1\u05d5\u05d8\u05dc\u05ea"
+        }
+      ],
+      "request": {
+        "url": "https://data.gov.il/api/3/action/datastore_search?resource_id=e83f763b-b7d7-479e-b172-ae981ddc6de5&filters=%7B%22CHAORD%22%3A%22A%22%2C%22CHOPER%22%3A%22H4%22%2C%22CHFLTN%22%3A%22235%22%2C%22CHSTOL%22%3A%222026-12-30T13%3A00%3A00%22%2C%22CHLOC1%22%3A%22OTP%22%7D&limit=4",
+        "date": "Wed, 30 Dec 2026 14:08:54 GMT",
+        "cors": "*"
+      },
+      "result": "CANCELED"
+    },
+    {
+      "key": [
+        "A4",
+        "3025",
+        "2026-12-30T17:40:00",
+        "KRR"
+      ],
+      "rows": [
+        {
+          "_id": 646,
+          "CHOPER": "A4",
+          "CHFLTN": "3025",
+          "CHOPERD": "AZIMUTH AIRLINES",
+          "CHSTOL": "2026-12-30T17:40:00",
+          "CHPTOL": "2026-12-30T18:16:00",
+          "CHAORD": "A",
+          "CHLOC1": "KRR",
+          "CHLOC1D": "KRASNODAR",
+          "CHLOC1TH": "\u05e7\u05e8\u05d0\u05e1\u05e0\u05d5\u05d3\u05e8",
+          "CHLOC1T": "KRASNODAR",
+          "CHLOC1CH": "\u05e8\u05d5\u05e1\u05d9\u05d4",
+          "CHLOCCT": "RUSSIAN FEDERATION",
+          "CHTERM": 3,
+          "CHCINT": "",
+          "CHCKZN": "",
+          "CHRMINE": "DELAYED",
+          "CHRMINH": "\u05e2\u05d9\u05db\u05d5\u05d1"
+        }
+      ],
+      "request": {
+        "url": "https://data.gov.il/api/3/action/datastore_search?resource_id=e83f763b-b7d7-479e-b172-ae981ddc6de5&filters=%7B%22CHAORD%22%3A%22A%22%2C%22CHOPER%22%3A%22A4%22%2C%22CHFLTN%22%3A%223025%22%2C%22CHSTOL%22%3A%222026-12-30T17%3A40%3A00%22%2C%22CHLOC1%22%3A%22KRR%22%7D&limit=4",
+        "date": "Wed, 30 Dec 2026 14:08:55 GMT",
+        "cors": "*"
+      },
+      "result": "PENDING"
+    },
+    {
+      "key": [
+        "IZ",
+        "596",
+        "2026-12-30T03:01:00",
+        "HAN"
+      ],
+      "rows": [],
+      "request": {
+        "url": "https://data.gov.il/api/3/action/datastore_search?resource_id=e83f763b-b7d7-479e-b172-ae981ddc6de5&filters=%7B%22CHAORD%22%3A%22A%22%2C%22CHOPER%22%3A%22IZ%22%2C%22CHFLTN%22%3A%22596%22%2C%22CHSTOL%22%3A%222026-12-30T03%3A01%3A00%22%2C%22CHLOC1%22%3A%22HAN%22%7D&limit=4",
+        "date": "Wed, 30 Dec 2026 14:08:56 GMT",
+        "cors": "*"
+      },
+      "result": "REVIEW"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "address": "0x831C3Cdb19654727D1113b5548B87F93A8dC4877",
+  "recipient": "0x50921B70E7E6316Dc20766B6aEaCb0aE8e6e540c",
+  "flight": [
+    "6H",
+    "046",
+    "2026-12-30T17:45:00",
+    "ETM"
+  ],
+  "attempts": [],
+  "start": {
+    "contract": 0,
+    "recipient": 0
+  },
+  "cover": {
+    "hash": "0x4139e734294d3f9d6f1a3205e197ee607ffb7bf59e4da39761e943bf472fe242",
+    "method": "cover",
+    "args": [
+      "live046",
+      "0x50921B70E7E6316Dc20766B6aEaCb0aE8e6e540c",
+      "6H",
+      "046",
+      "2026-12-30T17:45:00",
+      "ETM",
+      "LIVE"
+    ],
+    "sender": "0xE1BA10DDFab99204EB2288C7C0Fdafa64269e324",
+    "value": "10000000000000000",
+    "lifecycle": {
+      "state": "finalized",
+      "outcome": "accepted"
+    },
+    "execution": "FINISHED_WITH_RETURN",
+    "votes": {
+      "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+      "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+      "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+      "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+      "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+    }
+  },
+  "key": "0xe1ba10ddfab99204eb2288c7c0fdafa64269e324-live046",
+  "locked": {
+    "contract": 10000000000000000,
+    "recipient": 0,
+    "sponsor": 989921204749999177,
+    "policy": {
+      "expiry": 1798688700,
+      "flight": {
+        "CHAORD": "A",
+        "CHFLTN": "046",
+        "CHLOC1": "ETM",
+        "CHOPER": "6H",
+        "CHSTOL": "2026-12-30T17:45:00"
+      },
+      "initial": [
+        "NOT FINAL",
+        "2026-12-30T17:45:00"
+      ],
+      "key": "0xe1ba10ddfab99204eb2288c7c0fdafa64269e324-live046",
+      "locked": "10000000000000000",
+      "mode": "LIVE",
+      "opened": 1798641314,
+      "recipient": "0x50921b70e7e6316dc20766b6aeacb0ae8e6e540c",
+      "source": "https://data.gov.il/api/3/action/datastore_search?resource_id=e83f763b-b7d7-479e-b172-ae981ddc6de5&filters=%7B%22CHAORD%22%3A%22A%22%2C%22CHOPER%22%3A%226H%22%2C%22CHFLTN%22%3A%22046%22%2C%22CHSTOL%22%3A%222026-12-30T17%3A45%3A00%22%2C%22CHLOC1%22%3A%22ETM%22%7D&limit=4",
+      "sponsor": "0xe1ba10ddfab99204eb2288c7c0fdafa64269e324",
+      "state": "LOCKED"
+    }
+  },
+  "watcher": "stopped by request",
+  "heartbeat": 1798642939
+}

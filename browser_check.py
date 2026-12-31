@@ -1,0 +1,17 @@
+from playwright.sync_api import sync_playwright
+with sync_playwright() as pw:
+ b=pw.chromium.launch(channel='chrome',headless=True)
+ p=b.new_page(viewport=dict(width=1366,height=920))
+ p.on('pageerror',lambda e:print('error',e))
+ p.on('requestfailed',lambda r:print('failed',r.url[:75],r.failure))
+ p.on('console',lambda m:print(m.text[:160]) if m.type=='error' else None)
+ p.goto(__import__('os').getenv('FS_URL','http://127.0.0.1:8764/'))
+ p.get_by_text('Live flights',exact=True).click()
+ p.wait_for_function("!document.getElementById('refresh').disabled",timeout=22000)
+ print(p.locator('#fresh').inner_text(),p.locator('#cards').inner_text()[:150])
+ p.screenshot(path='market.png')
+ p.get_by_text('My policies',exact=True).first.click()
+ p.wait_for_timeout(6500)
+ print(p.locator('#policies').inner_text()[:500])
+ p.screenshot(path='policies.png')
+ b.close()

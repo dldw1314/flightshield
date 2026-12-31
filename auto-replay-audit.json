@@ -1,0 +1,34 @@
+{
+  "address": "0x831C3Cdb19654727D1113b5548B87F93A8dC4877",
+  "key": "0x7a916eccf29c534da83b6b476e1783492479db17-autoreplay",
+  "mode": "REPLAY",
+  "leadSeconds": -49317,
+  "last": [
+    "LANDED",
+    "2026-12-30T08:02:00"
+  ],
+  "transactions": [
+    {
+      "method": "cover",
+      "hash": "0xe010358e8791a5e1267e4020f6a7fe4fe3a4380d71dca6c63534f6b067478747",
+      "counts": {
+        "agree": 3,
+        "idle": 2
+      }
+    },
+    {
+      "method": "settle",
+      "hash": "0xd8e424db3555b7c821c4baede2ab8886cc0563e428e89629594ddd43d7e36cf7",
+      "counts": {
+        "agree": 4,
+        "idle": 1
+      }
+    }
+  ],
+  "deltas": {
+    "recipient": "10000000000000000",
+    "sponsor": "0"
+  },
+  "contractBalanceAtCheck": "10000000000000000",
+  "checked": "2026-12-30T14:45:10.574502+00:00"
+}

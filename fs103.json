@@ -1,0 +1,108 @@
+{
+  "address": "0xd37f6B7da9354fC03C3C8A97823326D20e810360",
+  "attempts": [
+    {
+      "hash": "0x623a5de20337b5f7825bd58eddc64c0c137b227071cc7ccd9229d15a82b3e4ee",
+      "method": "settle",
+      "args": [
+        "0x50471aeec79184b4c6a4cbb6b3a74e9216864119-demo103"
+      ],
+      "sender": "0xCC598b2fBA6C15239c82d6a27273d38749356C26",
+      "value": "0",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN",
+      "votes": {
+        "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+        "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+        "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+        "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+        "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree"
+      }
+    }
+  ],
+  "recipient": "0xC9c1c91F865Da50Fe9CE43E58bb5047BE6a43261",
+  "cover": {
+    "hash": "0x1355e33b0bb55411749587c2fc04781a2a138c702c3b76a3b6846670a221856e",
+    "method": "cover",
+    "args": [
+      "demo103",
+      "0xC9c1c91F865Da50Fe9CE43E58bb5047BE6a43261",
+      "103"
+    ],
+    "sender": "0x50471aEeC79184B4C6a4cBb6b3a74E9216864119",
+    "value": "10000000000000000",
+    "lifecycle": {
+      "state": "finalized",
+      "outcome": "accepted"
+    },
+    "execution": "FINISHED_WITH_RETURN",
+    "votes": {
+      "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+      "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+      "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+      "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+      "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle"
+    }
+  },
+  "key": "0x50471aeec79184b4c6a4cbb6b3a74e9216864119-demo103",
+  "locked": {
+    "policy": {
+      "due": 1798643466,
+      "flight": {
+        "CHFLTN": "103",
+        "CHLOC1": "SIM",
+        "CHOPER": "FS"
+      },
+      "initial": [
+        "SIMULATED",
+        ""
+      ],
+      "key": "0x50471aeec79184b4c6a4cbb6b3a74e9216864119-demo103",
+      "locked": "10000000000000000",
+      "mode": "DEMO",
+      "opened": 1798643436,
+      "recipient": "0xc9c1c91f865da50fe9ce43e58bb5047be6a43261",
+      "sponsor": "0x50471aeec79184b4c6a4cbb6b3a74e9216864119",
+      "state": "LOCKED"
+    },
+    "recipient": 0,
+    "sponsor": 989921367749999177
+  },
+  "watcher": "closed",
+  "heartbeat": 1798644023,
+  "final": {
+    "policy": {
+      "closed": 1798643934,
+      "due": 1798643466,
+      "flight": {
+        "CHFLTN": "103",
+        "CHLOC1": "SIM",
+        "CHOPER": "FS"
+      },
+      "initial": [
+        "SIMULATED",
+        ""
+      ],
+      "key": "0x50471aeec79184b4c6a4cbb6b3a74e9216864119-demo103",
+      "last": [
+        "LANDED",
+        ""
+      ],
+      "locked": "0",
+      "minutes": 90,
+      "mode": "DEMO",
+      "opened": 1798643436,
+      "paid": "2000000000000000",
+      "recipient": "0xc9c1c91f865da50fe9ce43e58bb5047be6a43261",
+      "returned": "8000000000000000",
+      "sponsor": "0x50471aeec79184b4c6a4cbb6b3a74e9216864119",
+      "state": "SETTLED"
+    },
+    "recipient": 2000000000000000,
+    "sponsor": 997921367749999177
+  },
+  "passed": true
+}

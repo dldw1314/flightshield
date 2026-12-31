@@ -1,0 +1,23 @@
+{
+  "sha256": "4b289ba3917ff68b7f6d2484e871ee0998857467e26c1494a2690bd34b4ffac2",
+  "deploy": {
+    "hash": "0x83183e5aa5f5fbf767c3e034a44b24b2c697bff8d3841ec366a551763d067931",
+    "method": "deploy",
+    "args": [],
+    "sender": "0x6a81AE965897BF42c47e51a34A04a724936Fa90E",
+    "value": "0",
+    "lifecycle": {
+      "state": "finalized",
+      "outcome": "accepted"
+    },
+    "execution": "FINISHED_WITH_RETURN",
+    "votes": {
+      "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+      "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+      "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+      "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+      "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+    }
+  },
+  "address": "0x831C3Cdb19654727D1113b5548B87F93A8dC4877"
+}

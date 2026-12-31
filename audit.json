@@ -1,0 +1,191 @@
+{
+  "address": "0x831C3Cdb19654727D1113b5548B87F93A8dC4877",
+  "receipts": [
+    {
+      "method": "deploy",
+      "hash": "0x83183e5aa5f5fbf767c3e034a44b24b2c697bff8d3841ec366a551763d067931",
+      "counts": {
+        "agree": 5
+      },
+      "state": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "method": "cover",
+      "hash": "0x4ca90bcee3bd93fe28ac7e04165f6d96841b399e026b08fcf14934258496e391",
+      "counts": {
+        "agree": 4,
+        "idle": 1
+      },
+      "state": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "method": "settle",
+      "hash": "0xa1d328a88ac24563b01ecfc6906a35bd54a84a53956e8d96b5aee626a4b3ce52",
+      "counts": {
+        "agree": 3,
+        "idle": 2
+      },
+      "state": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "method": "cover",
+      "hash": "0x13011a8d5571140aef5ec7993cdadcba7639d491fde84daac99af6d4f9d04f9f",
+      "counts": {
+        "agree": 4,
+        "idle": 1
+      },
+      "state": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "method": "settle",
+      "hash": "0xd92f536a4e7be4d8ef6f8ad8dea6c654bad232bbd4e60d657249fa6c8cc9f401",
+      "counts": {
+        "idle": 2,
+        "agree": 3
+      },
+      "state": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "method": "cover",
+      "hash": "0xf4dc7ad103c95a59031a1a27d4f2778143b4f24342def22af0d626cef54a7ea6",
+      "counts": {
+        "agree": 5
+      },
+      "state": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "method": "settle",
+      "hash": "0x94d2cfcf1315ec2706389c8a1c37b7b22f61a97fe1d43bec7e62fb227c041895",
+      "counts": {
+        "agree": 4,
+        "idle": 1
+      },
+      "state": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN"
+    }
+  ],
+  "policies": {
+    "full": {
+      "checked": 1798640184,
+      "closed": 1798640184,
+      "expiry": 1798683316,
+      "flight": {
+        "CHAORD": "A",
+        "CHFLTN": "596",
+        "CHLOC1": "HAN",
+        "CHOPER": "IZ",
+        "CHSTOL": "2026-12-30T03:00:00"
+      },
+      "initial": [
+        "LANDED",
+        "2026-12-30T08:02:00"
+      ],
+      "key": "0x6f162f7fc7577e38196df905184c5af44d166ec8-full",
+      "last": [
+        "LANDED",
+        "2026-12-30T08:02:00"
+      ],
+      "locked": "0",
+      "minutes": 302,
+      "mode": "REPLAY",
+      "opened": 1798640116,
+      "paid": "10000000000000000",
+      "recipient": "0xafe8bffcda396390a15ce7c54763770f4dc7a9eb",
+      "returned": "0",
+      "source": "https://data.gov.il/api/3/action/datastore_search?resource_id=e83f763b-b7d7-479e-b172-ae981ddc6de5&filters=%7B%22CHAORD%22%3A%22A%22%2C%22CHOPER%22%3A%22IZ%22%2C%22CHFLTN%22%3A%22596%22%2C%22CHSTOL%22%3A%222026-12-30T03%3A00%3A00%22%2C%22CHLOC1%22%3A%22HAN%22%7D&limit=4",
+      "sponsor": "0x6f162f7fc7577e38196df905184c5af44d166ec8",
+      "state": "SETTLED"
+    },
+    "split": {
+      "checked": 1798640493,
+      "closed": 1798640493,
+      "expiry": 1798683551,
+      "flight": {
+        "CHAORD": "A",
+        "CHFLTN": "015",
+        "CHLOC1": "ZIA",
+        "CHOPER": "WZ",
+        "CHSTOL": "2026-12-29T22:35:00"
+      },
+      "initial": [
+        "LANDED",
+        "2026-12-30T00:13:00"
+      ],
+      "key": "0x4d26e903f5068a5a2b21c404ac1fa8ca0636faa0-split",
+      "last": [
+        "LANDED",
+        "2026-12-30T00:13:00"
+      ],
+      "locked": "0",
+      "minutes": 98,
+      "mode": "REPLAY",
+      "opened": 1798640351,
+      "paid": "2000000000000000",
+      "recipient": "0x82489f578170589ac27586a0b53b042f7653f25d",
+      "returned": "8000000000000000",
+      "source": "https://data.gov.il/api/3/action/datastore_search?resource_id=e83f763b-b7d7-479e-b172-ae981ddc6de5&filters=%7B%22CHAORD%22%3A%22A%22%2C%22CHOPER%22%3A%22WZ%22%2C%22CHFLTN%22%3A%22015%22%2C%22CHSTOL%22%3A%222026-12-29T22%3A35%3A00%22%2C%22CHLOC1%22%3A%22ZIA%22%7D&limit=4",
+      "sponsor": "0x4d26e903f5068a5a2b21c404ac1fa8ca0636faa0",
+      "state": "SETTLED"
+    },
+    "zero": {
+      "checked": 1798640618,
+      "closed": 1798640618,
+      "expiry": 1798683762,
+      "flight": {
+        "CHAORD": "A",
+        "CHFLTN": "2372",
+        "CHLOC1": "BER",
+        "CHOPER": "LY",
+        "CHSTOL": "2026-12-30T15:40:00"
+      },
+      "initial": [
+        "LANDED",
+        "2026-12-30T15:49:00"
+      ],
+      "key": "0xacfba0690d2435ce628f00afdc8b4359bd6ede9a-zero",
+      "last": [
+        "LANDED",
+        "2026-12-30T15:49:00"
+      ],
+      "locked": "0",
+      "minutes": 9,
+      "mode": "REPLAY",
+      "opened": 1798640562,
+      "paid": "0",
+      "recipient": "0x2b3a003a843db6c974c17727be789a9d1a8473a2",
+      "returned": "10000000000000000",
+      "source": "https://data.gov.il/api/3/action/datastore_search?resource_id=e83f763b-b7d7-479e-b172-ae981ddc6de5&filters=%7B%22CHAORD%22%3A%22A%22%2C%22CHOPER%22%3A%22LY%22%2C%22CHFLTN%22%3A%222372%22%2C%22CHSTOL%22%3A%222026-12-30T15%3A40%3A00%22%2C%22CHLOC1%22%3A%22BER%22%7D&limit=4",
+      "sponsor": "0xacfba0690d2435ce628f00afdc8b4359bd6ede9a",
+      "state": "SETTLED"
+    }
+  },
+  "contract_balance": 0,
+  "checked": "2026-12-30T14:31:20.996000+00:00"
+}

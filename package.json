@@ -1,0 +1,1 @@
+{"name":"flightshield-studionet","private":true,"scripts":{"build":"esbuild app.mjs --bundle --minify --target=es2022 --platform=browser --outfile=app.js && python -B -c \"import build;build.render()\""},"dependencies":{"genlayer-js":"2.0.0"},"devDependencies":{"esbuild":"0.27.3"}}

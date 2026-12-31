@@ -1,0 +1,121 @@
+{
+  "address": "0x831C3Cdb19654727D1113b5548B87F93A8dC4877",
+  "recipient": "0x82489F578170589AC27586a0b53b042F7653F25D",
+  "start": {
+    "contract": 0,
+    "recipient": 0
+  },
+  "cover": {
+    "hash": "0x13011a8d5571140aef5ec7993cdadcba7639d491fde84daac99af6d4f9d04f9f",
+    "method": "cover",
+    "args": [
+      "split",
+      "0x82489F578170589AC27586a0b53b042F7653F25D",
+      "WZ",
+      "015",
+      "2026-12-29T22:35:00",
+      "ZIA",
+      "REPLAY"
+    ],
+    "sender": "0x4d26e903f5068a5a2B21c404AC1Fa8Ca0636faA0",
+    "value": "10000000000000000",
+    "lifecycle": {
+      "state": "finalized",
+      "outcome": "accepted"
+    },
+    "execution": "FINISHED_WITH_RETURN",
+    "votes": {
+      "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+      "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+      "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+      "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+      "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+    }
+  },
+  "key": "0x4d26e903f5068a5a2b21c404ac1fa8ca0636faa0-split",
+  "locked": {
+    "contract": 10000000000000000,
+    "recipient": 0,
+    "sponsor": 989921216999998942,
+    "policy": {
+      "expiry": 1798683551,
+      "flight": {
+        "CHAORD": "A",
+        "CHFLTN": "015",
+        "CHLOC1": "ZIA",
+        "CHOPER": "WZ",
+        "CHSTOL": "2026-12-29T22:35:00"
+      },
+      "initial": [
+        "LANDED",
+        "2026-12-30T00:13:00"
+      ],
+      "key": "0x4d26e903f5068a5a2b21c404ac1fa8ca0636faa0-split",
+      "locked": "10000000000000000",
+      "mode": "REPLAY",
+      "opened": 1798640351,
+      "recipient": "0x82489f578170589ac27586a0b53b042f7653f25d",
+      "source": "https://data.gov.il/api/3/action/datastore_search?resource_id=e83f763b-b7d7-479e-b172-ae981ddc6de5&filters=%7B%22CHAORD%22%3A%22A%22%2C%22CHOPER%22%3A%22WZ%22%2C%22CHFLTN%22%3A%22015%22%2C%22CHSTOL%22%3A%222026-12-29T22%3A35%3A00%22%2C%22CHLOC1%22%3A%22ZIA%22%7D&limit=4",
+      "sponsor": "0x4d26e903f5068a5a2b21c404ac1fa8ca0636faa0",
+      "state": "LOCKED"
+    }
+  },
+  "settle": {
+    "hash": "0xd92f536a4e7be4d8ef6f8ad8dea6c654bad232bbd4e60d657249fa6c8cc9f401",
+    "method": "settle",
+    "args": [
+      "0x4d26e903f5068a5a2b21c404ac1fa8ca0636faa0-split"
+    ],
+    "sender": "0xC3f8320C08109b763b2333674fAB0F47Cb985Fd4",
+    "value": "0",
+    "lifecycle": {
+      "state": "finalized",
+      "outcome": "accepted"
+    },
+    "execution": "FINISHED_WITH_RETURN",
+    "votes": {
+      "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+      "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+      "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+      "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+      "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+    }
+  },
+  "final": {
+    "contract": 0,
+    "recipient": 2000000000000000,
+    "sponsor": 997921216999998942,
+    "policy": {
+      "checked": 1798640493,
+      "closed": 1798640493,
+      "expiry": 1798683551,
+      "flight": {
+        "CHAORD": "A",
+        "CHFLTN": "015",
+        "CHLOC1": "ZIA",
+        "CHOPER": "WZ",
+        "CHSTOL": "2026-12-29T22:35:00"
+      },
+      "initial": [
+        "LANDED",
+        "2026-12-30T00:13:00"
+      ],
+      "key": "0x4d26e903f5068a5a2b21c404ac1fa8ca0636faa0-split",
+      "last": [
+        "LANDED",
+        "2026-12-30T00:13:00"
+      ],
+      "locked": "0",
+      "minutes": 98,
+      "mode": "REPLAY",
+      "opened": 1798640351,
+      "paid": "2000000000000000",
+      "recipient": "0x82489f578170589ac27586a0b53b042f7653f25d",
+      "returned": "8000000000000000",
+      "source": "https://data.gov.il/api/3/action/datastore_search?resource_id=e83f763b-b7d7-479e-b172-ae981ddc6de5&filters=%7B%22CHAORD%22%3A%22A%22%2C%22CHOPER%22%3A%22WZ%22%2C%22CHFLTN%22%3A%22015%22%2C%22CHSTOL%22%3A%222026-12-29T22%3A35%3A00%22%2C%22CHLOC1%22%3A%22ZIA%22%7D&limit=4",
+      "sponsor": "0x4d26e903f5068a5a2b21c404ac1fa8ca0636faa0",
+      "state": "SETTLED"
+    }
+  },
+  "passed": true
+}

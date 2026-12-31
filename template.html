@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>FlightShield | TLV arrivals</title><link rel="stylesheet" href="app.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5fa;color:#112b46;font:15px/1.55 system-ui,sans-serif}main,header{width:min(1100px,92%);margin:auto}header,.row,section,.route{display:flex;align-items:center;justify-content:space-between;gap:14px}header{padding:22px 0}strong{font-size:22px;letter-spacing:-.8px;display:flex;align-items:center;gap:10px}a{color:#075da1;text-underline-offset:4px}header a{font-weight:600;text-decoration:none}small,label,.tag{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.7px;color:#526882}.hero{background:linear-gradient(113deg,#08294b,#115497);color:white;border-radius:24px;position:relative;overflow:hidden;padding:38px 4%}.hero svg{position:absolute;top:0;right:0;width:35%;height:100%}.hero small{color:#87dfd5}.hero p{max-width:570px;color:#d8e8fe;margin:10px 0 0}.hero>*:not(svg){position:relative}h1{font-size:clamp(30px,4vw,48px);line-height:1.12;letter-spacing:-1.8px;margin:12px 0}h2{font-size:22px;letter-spacing:-.6px;margin:0}p{color:#536881}section{margin:30px 0 14px;flex-wrap:wrap}.tabs{display:flex;background:#dfe8f2;border-radius:12px;padding:4px}button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:10px;text-align:left;background:none}.tabs button{font-weight:600;padding:9px 18px}.tabs [aria-pressed=true]{background:white;box-shadow:0 2px 4px #14345410;color:#075da1}.layout{display:grid;grid-template-columns:32% 1fr;gap:20px}nav{display:flex;flex-direction:column;gap:9px}nav button,article,.rule{background:white;border:1px solid #dbe4ee;border-radius:16px;padding:16px 20px}nav button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px}nav button:hover{border-color:#539bd9}nav button[aria-pressed=true]{background:#e4f1ff;border-color:#1672c7;box-shadow:inset 4px 0 #1672c7}nav b{display:block}.tag{background:#e6f6f1;color:#096a5d;border-radius:20px;padding:4px 10px}article{padding:26px 30px;align-self:start}article>.row{padding-bottom:18px;border-bottom:1px dashed #c2d1e3}.route{padding:24px 0;font-weight:750;font-size:clamp(28px,4vw,48px)}.route span{flex:1;text-align:center;color:#1672c7;font-size:26px;background:linear-gradient(#9ac1e1,#9ac1e1) center/100% 1px no-repeat}.route i{font-style:normal;background:white;padding:0 12px}.times,.rule{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.times b{display:block;font-size:22px}footer{background:#e3f7f3;border-radius:14px;padding:18px;margin:20px 0;color:#0a5d55}footer b{display:block;font-size:20px}footer[data-review=true]{background:#fff2d9;color:#855216}article p{font-size:13px;margin:13px 0}.links{display:flex;gap:16px;flex-wrap:wrap;font-weight:600}.rule{grid-template-columns:repeat(4,1fr);margin:14px 0 24px}.rule b{display:block;font-size:17px}.rule div{padding:10px;border-radius:10px}.rule .active{background:#e4f1ff;color:#075da1}main>p{font-size:13px;margin-bottom:35px}
+@media(max-width:800px){.hero svg{opacity:.18}.layout{display:block}nav{display:grid;grid-template-columns:1fr 1fr;margin-bottom:12px}nav button{padding:12px;display:block}article{padding:18px}.rule{grid-template-columns:1fr 1fr;padding:10px}.times b{font-size:17px}header a{font-size:12px}.tabs button{padding:8px 12px}small,label,.tag{font-size:11px}.hero{padding:24px}.row{flex-wrap:wrap}}
+
+.progress{display:flex;align-items:center;gap:8px;font-size:13px;color:#18675c;margin:14px 0}.progress i{height:1px;background:#a3d6ce;flex:1}.progress[hidden]{display:none}
+@media(max-width:550px){nav b{font-size:13px}nav button{padding:10px 7px}footer b{font-size:17px}.progress{font-size:12px}.tag{font-size:10px}}
+</style>
+<header><strong><svg width="34" height="38" viewBox="0 0 40 44" aria-hidden="true"><path fill="#075da1" d="M20 1 38 8V20Q37 35 20 43Q3 35 2 20V8Z"/><path fill="#66e2d0" d="M6 22 33 9 22 34 18 24Z"/><path fill="#075da1" d="M18 24 30 13 16 23Z"/></svg>FlightShield</strong><a href="https://explorer-studio.genlayer.com/address/CONTRACT_HERE" target="_blank" rel="noopener">Live contract ↗</a><button class="primary" id="wallet">Connect Wallet</button></header>
+<main>
+<div class="hero"><svg viewBox="0 0 410 190" aria-hidden="true"><g fill="none" stroke="#ffffff30"><circle cx="255" cy="98" r="52"/><circle cx="255" cy="98" r="95"/><circle cx="255" cy="98" r="140"/></g><path d="M5 165Q80 40 135 120T270 80" fill="none" stroke-dasharray="5 6" stroke="#85dfdc" stroke-width="2"/><g transform="translate(272 82) rotate(52)" fill="#fff"><path d="M-6 -31Q0 -68 6 -31L8 -10 53 16V25L7 13 5 39 19 50 19 56 0 51 -19 56 -19 50 -5 39 -7 13 -53 25 -53 16 -8 -10Z"/></g></svg>
+<small>GENLAYER / TESTNET</small><h1>Flight delay coverage</h1><p>Sponsor a traveler on a flight to Tel Aviv. Lock 0.01 test GEN and let GenLayer check the arrival against the airport feed.</p></div>
+<div class="bar" id="menu"><button>Demo</button><button>Live flights</button><button>My policies</button><button>Claims</button><button>History</button></div>
+<div id="status" role="status"></div>
+<div id="demos">
+<section><h2>Choose a demo flight</h2><a id="demoContract" target="_blank" rel="noopener">Demo contract ↗</a></section>
+<div class="guide"><div><b>01　Choose a flight</b>Six simulated outcomes. Connect a StudioNet wallet to try one.</div><div><b>02　Fund coverage</b>Enter a second wallet you control. Lock 0.01 test GEN plus network fees.</div><div><b>03　Settle manually</b><span id="stepsEnd">In My policies, click Check &amp; settle after 30s and network confirmation.</span></div></div>
+<div id="scenarios"></div>
+<p class="fine" id="keeperHint"></p></div>
+<div id="market" hidden>
+<section><h2>Arrivals at TLV</h2><input id="search" type="search" placeholder="Flight or origin" aria-label="Flight or origin"><button id="refresh">Refresh</button></section>
+<div class="row"><small id="fresh"></small><select id="scope" aria-label="Filter flights"><option value="open">Available for coverage</option><option value="all">All arrivals</option></select></div>
+<p class="fine">TLV local time · Select a flight at least 65 minutes ahead. A 5-minute buffer allows for network processing. November–February only.</p>
+<div id="cards"></div><button id="more">Show more</button></div>
+<div id="book" hidden><section><h2 id="heading"></h2><button id="reload">Refresh policies</button></section>
+<p class="fine">Saved in this browser. Import a policy key from another device to view it here.</p>
+<form id="lookup"><input id="key" placeholder="0x…-policykey" required aria-label="Policy key"><button>Import policy</button></form><div id="policies"></div></div>
+<div id="samples" hidden><section><h2>Flight records</h2><div class="tabs"><button id="chain">StudioNet</button><button id="local">US simulator</button></div></section>
+<p id="context"></p><div class="layout"><nav aria-label="Flights"></nav><article aria-live="polite">
+<div class="row"><strong id="number"></strong><span class="tag" id="tag"></span></div>
+<div class="route"><div id="from"></div><span><i>✈</i></span><div id="to"></div></div>
+<div class="times"><div><label>SCHEDULED</label><b id="scheduled"></b></div><div><label id="actualLabel">ACTUAL</label><b id="actual"></b></div><div><label>DELAY</label><b id="delay"></b></div></div>
+<p id="note"></p><footer><b id="verdict"></b><div id="explain"></div></footer><div class="progress" hidden><span>✓ Funded</span><i></i><span>✓ Verified</span><i></i><span>✓ Settled</span></div><div class="links"></div>
+</article></div>
+</div><section><h2>Payout tiers</h2><small>PER 0.01 TEST GEN</small></section>
+<div class="rule"><div>Under 60 min<b>0 GEN</b></div><div>60–119 min<b>0.002 GEN</b></div><div>120–239 min<b>0.005 GEN</b></div><div>240+ min or canceled<b>0.01 GEN</b></div></div>
+<p>StudioNet only · No real insurance. No platform fee. Test network fees apply. Policy details and wallet addresses are public. Settlement requires a transaction. For live policies, if no result is confirmed by 12 hours after scheduled arrival, settlement refunds the sponsor.</p>
+<p><a href="https://github.com/dldw1314/flightshield" target="_blank" rel="noopener">Source code &amp; test evidence ↗</a></p></main>
+<dialog id="box"><div class="row"><h2 id="caption"></h2><button id="closeBox" aria-label="Close">×</button></div><div id="body"></div></dialog><script defer src="app.js"></script><script>
+const cases=DATA_HERE, proofs=PROOF_HERE;
+const el=id=>document.getElementById(id),put=(id,value)=>el(id).textContent=value;
+const clock=t=>t?t.slice(0,2)+':'+t.slice(2):'—';
+const localRows=Object.entries(cases).map(([title,r])=>({title,flight:r.Reporting_Airline+' '+r.Flight_Number_Reporting_Airline,origin:r.Origin,to:r.Dest,date:r.FlightDate,scheduled:clock(r.CRSArrTime),actual:clock(r.ArrTime),minutes:r.ArrDelay===''?null:Number(r.ArrDelay),line:r.line,status:r.status}));
+function link(text,url){const a=document.createElement('a');a.textContent=text+' ↗';a.href=url;a.target='_blank';a.rel='noopener';document.querySelector('.links').append(a)}
+function select(r,btn){
+ for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b===btn);
+ const chain=!!r.tx,d=r.minutes,review=d===null&&r.title!=='Cancelled',tier=review?-1:chain?({0:0,0.002:1,0.005:2,0.01:3})[r.paid]:({None:0,Fifth:1,Half:2,Full:3})[r.status];
+ const paid=chain?r.paid:[0,.002,.005,.01][tier];
+ put('number',r.flight);put('tag',chain?(r.automatic?'Auto-settled · Replay':'Finalized · Replay'):'Local simulation');put('from',r.origin);put('to',r.to);
+ put('scheduled',r.scheduled);put('actual',r.actual);put('delay',d===null?'—':d+' min');
+ put('note',r.date+(chain?' scheduled · TLV local time':' departure date · arrival times local')+(r.next||r.title==='After midnight'?' · Arrived next day':''));
+ document.querySelector('footer').dataset.review=review;
+ put('verdict',review?'Review required':chain&&paid===0?'No payout · Under 60 min':(chain?'Paid ':'Simulated payout · ')+paid+' test GEN');
+ put('explain',chain&&paid===0.01?'Full deposit paid to the recipient. Both balances verified.':review?'A diversion needs separate evidence.':(chain?'Sponsor received ':'Sponsor would receive ')+(0.01-paid).toFixed(3)+' test GEN back.'+(chain?' Both balances verified.':''));
+ document.querySelectorAll('.rule div').forEach((x,i)=>x.classList.toggle('active',tier===i));
+ document.querySelector('.progress').hidden=!chain;document.querySelector('.links').replaceChildren();
+ if(chain){const base='https://explorer-studio.genlayer.com/transactions/';link('Deposit',base+r.deposit);link('Settlement',base+r.tx);link('Data provider','https://data.gov.il/datasets/airport_authority/flydata')}
+ else link('US BTS data · CSV row '+r.line,'SOURCE_URL')
+}
+function render(chain){
+ const nav=document.querySelector('nav');nav.replaceChildren();
+ el('chain').setAttribute('aria-pressed',chain);el('local').setAttribute('aria-pressed',!chain);
+ put('context',chain?'Finalized StudioNet replays · TLV arrivals · Each case was funded after landing. Select a flight to inspect the transactions.':'Historical US arrivals · January 2025 · Local calculations only. No tokens move.');
+ for(const r of chain?proofs:localRows){
+ const b=document.createElement('button'),wrap=document.createElement('div'),title=document.createElement('b'),s=document.createElement('small');
+ title.textContent=r.flight+' · '+r.origin+' → '+r.to;s.textContent=r.title==='Just below'?'Below 120 min':r.title;wrap.append(title,s);b.append(wrap);b.onclick=()=>select(r,b);nav.append(b)}
+ nav.firstChild.click()
+}
+el('chain').disabled=!proofs.length;el('chain').onclick=()=>render(true);el('local').onclick=()=>render(false);render(proofs.length>0)
+</script></html>
