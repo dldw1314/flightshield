@@ -47,3 +47,9 @@ Use Python with genlayer-py 0.19.0. Run python -B server.py from this folder and
 5. Examples separates historical testnet replays from the offline US simulator. auto-replay.json is a post-arrival run of the keeper. live.json records a separate advance-funded flight. Use python -B verify_live.py auto-replay for independent receipt and balance checks after completion. The audit scripts expect unchanged ephemeral account balances. Original audit.py also assumes no other deposits are active.
 
 Local tests: python -B -m unittest. Browser checks use Python Playwright and Chrome. wallet_test.py uses simulated wallet providers and rejects the final signature. Actual testnet funding uses Python SDK scripts. These fixtures use rolling flight data and specific historical dates.
+
+## Public browser test
+
+[FS104 transfer evidence](actions-evidence.json) | [Actions run](https://github.com/dldw1314/flightshield/actions/runs/52878907158)
+
+Desktop Chrome submitted a StudioNet deposit from the published page with a temporary test signer. After the browser closed, a manual workflow dispatch without a policy key tested automatic discovery and settlement independently of cron timing. The simulated 150-minute delay resulted in a 0.005 test GEN payout and a 0.005 refund, both confirmed by balance changes. GitHub may delay scheduled checks.
