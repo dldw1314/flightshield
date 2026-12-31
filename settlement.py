@@ -27,7 +27,7 @@ def main(send):
     c=create_client(chain=studionet,account=account)
     funded=False
     failures=0
-    for name in ['FlightShieldDemoQueue','FlightShieldQueue']:
+    for name in ['FlightPool']:
         address=json.loads(Path(name+'.json').read_text())['address']
         def read(method,arg):
             return c.read_contract(address=address,function_name=method,args=[arg])

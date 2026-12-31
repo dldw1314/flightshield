@@ -54,6 +54,6 @@ def render():
     page=Path('template.html').read_text(encoding='utf-8-sig').replace('CONTRACT_HERE',address).replace('SOURCE_URL',URL)
     for k,v in [('DATA_HERE',cases),('PROOF_HERE',proofs)]:
         page=page.replace(k,json.dumps(v).replace('<',chr(92)+'u003c'))
-    Path('index.html').write_text(page,encoding='utf8')
+    Path('archived-report.html').write_text(page,encoding='utf8')
 if __name__=='__main__':build()
 
