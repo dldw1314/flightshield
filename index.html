@@ -1,33 +1,41 @@
 <!doctype html>
 <html lang="en"><meta charset="UTF-8"><title>FlightShield · Flight delay protection</title>
-<link rel="stylesheet" href="pool.css">
+<link rel="stylesheet" href="pool.css?desk=3"><link rel="icon" href="shield.svg">
 <header><div><strong><svg width="34" height="38" viewBox="0 0 40 44"><path fill="#075da1" d="M20 1 38 8V20Q37 35 20 43Q3 35 2 20V8Z"/><path fill="#66e2d0" d="M6 22 33 9 22 34 18 24Z"/><path fill="#075da1" d="M18 24 30 13 16 23Z"/></svg>FlightShield</strong>
 <nav><button>Flights</button><button>My Policies</button><button>How it works</button></nav>
-<span class="badge">● StudioNet</span><button id="wallet">Connect Wallet</button></div></header>
+<span class="badge">● StudioNet</span><span id="funds"></span><button id="wallet">Connect Wallet</button></div></header>
 <main>
 <div id="status" role="status"></div>
 <section id="home">
-<div class="hero"><div><small>FLIGHT DELAY PROTECTION &nbsp; / &nbsp; SIMULATION</small>
+<div class="hero"><svg aria-hidden="true" viewBox="0 0 350 220"><path d="M2 215 Q320 240 215 92 C169 35 82 182 233 116 L328 30" stroke="#92f8f3" stroke-width="2" stroke-dasharray="5 6" fill="none"/><text x="300" y="43" fill="white" font-size="48" transform="rotate(-40 300 43)">✈</text></svg><div><small>FLIGHT DELAY PROTECTION &nbsp; / &nbsp; SIMULATION</small>
 <h1>Late arrival? Get paid.</h1>
 <p>Pick a simulated flight and buy protection. GenLayer checks the result and sends any payout to the same wallet.</p>
-<div class="metrics"><div><b>0.001 GEN</b>Premium</div><div><b>15 min</b>First payout</div><div><b>0.01 GEN</b>Max payout</div></div></div>
+<div class="metrics"><div><b>0.001 GEN</b>Premium</div><div><b>15 min</b>First payout</div><div><b>0.01 GEN</b>Max payout · 10× premium</div></div></div>
 <div class="calc"><div class="row"><b>Payout calculator</b><output id="delay"></output></div>
 <input id="slider" type="range" min="0" max="240" value="90" aria-label="Arrival delay in minutes">
 <div class="row"><span>On time</span><span>4h+</span></div>
-<div class="row"><b id="estimate"></b><span id="pct"></span></div></div></div>
+<div id="quick"></div><div class="row"><b id="estimate"></b><span id="pct"></span></div></div></div>
 <div class="row"><h2>Choose a flight</h2><div class="tabs"><button id="demo" aria-pressed="true">Demo flights</button><button id="live">Live flights</button></div></div>
-<div id="choices"><p>Each purchase gets a future random draw. Results become available after 60–89 seconds. Settlement may take longer.</p>
+<div id="choices"><p>Illustrative schedules in Pacific time. Each purchase uses a random draw after 60–89 seconds, independent of the times below.</p>
 <div id="cards"></div></div>
-<p id="coming" hidden>Portland (PDX) arrivals are coming later. Live coverage is unavailable while data verification is being tested.</p>
+<p id="coming" hidden><small>COMING SOON</small><br><b>Live arrivals at Portland International</b><br>Airport data verification is still in testing. Only simulated routes are available.</p>
 </section>
-<section hidden id="mine"><div class="row"><h2>My Policies</h2><button id="refresh">Refresh</button></div>
-<p>Settlement is automatic and may take several minutes. You can safely close this page. Use the date lookup to restore missing policies.</p><form id="recover"><label>Find a purchase by UTC date <input type="date" id="date" required></label> <button>Look up flights</button> <span id="lookupStatus"></span></form><div id="entries"></div></section>
+<section hidden id="mine"><div class="row"><h2>My Policies</h2><button id="refresh" aria-label="Refresh policies" title="Refresh policies">↻</button></div>
+<p>Totals cover loaded policies only. Automatic settlement can take several minutes, even after you close this page.</p><div id="stats"></div><div class="row tools"><div class="tabs" id="filters"><button>All</button><button>Active</button><button>Settled</button></div><button id="restore">Find older policies ▾</button></div><form hidden id="recover"><label>Find a purchase by UTC date <input type="date" id="date" required></label> <button>Look up flights</button> <span id="lookupStatus"></span></form><div id="entries"></div></section>
 <section hidden id="rules"><h2>How it works</h2>
-<article><h3>1. Pick a simulated flight</h3>Use one StudioNet wallet. Each flight can be purchased once per UTC day, up to three purchases per wallet daily. No real ticket is required.
-<h3>2. Pay 0.001 test GEN</h3>Network fees are extra. Your address and purchase are public. The pool reserves 0.01 test GEN. Your premium stays in the pool even if the flight is on time.
-<h3>3. Check My Policies</h3>Each policy uses a future public drand round. GenLayer validators compare the random value fetched from the drand API. Outcomes are per purchase, not actual flights. Scheduled checks run about every five minutes, subject to network and GitHub delays. An unsettled policy expires 48 hours after its draw and the next settlement refunds the premium.</article>
-<h2>Payouts by arrival delay</h2><article id="rates"></article></section>
-<footer><span id="pool">Checking pool…</span><a id="contract" target="_blank" rel="noopener">View contract ↗</a><span>Test tokens only · No real insurance</span></footer>
+<div class="flow">
+<article><small>01 / FLIGHT</small><h3>Pick a route</h3>Choose one of six simulated arrivals in Portland.</article>
+<article><small>02 / COVER</small><h3>Pay 0.001 GEN</h3>Confirm the premium and network fee with your StudioNet wallet.</article>
+<article><small>03 / RESULT</small><h3>Verify the draw</h3>GenLayer validators compare a future public drand value to determine a simulated delay.</article>
+<article><small>04 / PAYOUT</small><h3>Check My Policies</h3>Any payout goes to the purchasing wallet. No claim form is required.</article></div>
+<div class="columns"><div><h2>Payouts by arrival delay</h2><article id="rates"></article></div><div><h2>Common questions</h2><article>
+<details open><summary>Where does the payout come from?</summary>The pool sets aside 0.01 test GEN for each purchase. Sales pause if available funds fall below that amount. Premiums stay in the pool for on-time flights.</details>
+<details><summary>When will I receive a result?</summary>The draw occurs 60–89 seconds after execution. GitHub Actions requests settlement about every five minutes, but network confirmation and scheduled runs can take longer. Manual settlement costs a network fee.</details>
+<details><summary>What if settlement takes too long?</summary>Once 48 hours have passed since the draw, the next settlement refunds the premium instead of calculating a payout.</details>
+<details><summary>How often can I buy?</summary>Once per flight per UTC day, up to three purchases per wallet per UTC day. Policies and wallet addresses are public.</details>
+<details><summary>Are these real flights?</summary>No. The schedule is illustrative. Each policy uses a public random round and the flight number. There is no real-world insurance.</details>
+</article></div></div></section>
+<footer><b>Protection pool</b><span id="pool">Checking pool…</span><a id="contract" target="_blank" rel="noopener">View contract ↗</a></footer><p class="legal">StudioNet · Test tokens only · No real insurance</p>
 </main><dialog id="box"><div class="row"><h2 id="caption"></h2><button id="closeBox" aria-label="Close">×</button></div><div id="body"></div></dialog>
-<script src="pool.js?policy=2"></script></html>
+<script src="pool.js?desk=3"></script></html>
 
