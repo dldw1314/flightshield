@@ -1,0 +1,26 @@
+# Deliberately not installed in .github/workflows yet.
+# Activate only after full pilot verification and explicit release decision.
+name: FlightShield Live StudioNet settlement
+on:
+  schedule:
+    - cron: '1-56/5 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: flightshield-live-studionet
+  cancel-in-progress: false
+jobs:
+  settle:
+    if: github.repository == 'dldw1314/flightshield' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -q genlayer-py==0.19.0
+      - run: python -u live/settlement_live.py --submit
